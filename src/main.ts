@@ -210,6 +210,10 @@ function showCopyStatus(text: string): void {
   outputCopyStatus.textContent = text;
 }
 
+outputUrlInput.addEventListener("focus", () => {
+  outputUrlInput.select();
+});
+
 outputCopyButton.addEventListener("blur", hideCopyStatus);
 
 outputCopyButton.addEventListener("click", async () => {
