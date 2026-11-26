@@ -2,6 +2,7 @@
   font-family: system-ui, sans-serif;
   line-height: 1.5;
   color-scheme: dark light;
+  overflow-wrap: anywhere;
 
   --color-background: #ffffff;
   --color-text: #000000;
