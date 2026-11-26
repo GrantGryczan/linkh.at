@@ -58,6 +58,12 @@ noscript {
   font-weight: bold;
 }
 
+h1 {
+  font-size: 2em;
+  margin-block: 1.5rem;
+  font-weight: bold;
+}
+
 .icon {
   vertical-align: bottom;
   width: 1em;
