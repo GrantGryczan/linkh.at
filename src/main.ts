@@ -1,6 +1,9 @@
 const MIN_LOCATION_COUNT = 2;
 const DEFAULT_WEIGHT = 1;
 
+const editOutputButton = document.getElementById(
+  "edit-output-button",
+) as HTMLAnchorElement;
 const outputUrlInput = document.getElementById(
   "output-url",
 ) as HTMLTextAreaElement;
@@ -19,6 +22,18 @@ const locationsSection = document.getElementById(
 const firstLocationRow = document.getElementsByClassName(
   "location",
 )[0] as HTMLTableRowElement;
+const editOutputDialog = document.getElementById(
+  "edit-output",
+) as HTMLDialogElement;
+const editOutputForm = document.getElementById(
+  "edit-output-form",
+) as HTMLFormElement;
+const editOutputUrlInput = document.getElementById(
+  "edit-output-url",
+) as HTMLTextAreaElement;
+const editOutputCancelButton = document.getElementById(
+  "edit-output-cancel-button",
+) as HTMLButtonElement;
 
 const templateLocationRow = firstLocationRow.cloneNode(
   true,
@@ -242,3 +257,64 @@ const weightInputs = locationsForm.elements.namedItem(
 const removeButtons = locationsForm.elements.namedItem(
   "remove",
 ) as unknown as NodeListOf<HTMLButtonElement>;
+
+editOutputButton.addEventListener("click", () => {
+  editOutputUrlInput.value = outputUrlInput.value;
+  editOutputDialog.showModal();
+  editOutputUrlInput.select();
+});
+
+editOutputUrlInput.addEventListener("input", () => {
+  // Don't let a previous custom validity affect `checkValidity`.
+  editOutputUrlInput.setCustomValidity("");
+
+  if (!editOutputUrlInput.checkValidity()) {
+    return;
+  }
+
+  let url: URL;
+  try {
+    url = new URL(editOutputUrlInput.value);
+  } catch {
+    editOutputUrlInput.setCustomValidity("Please enter a valid URL.");
+    return;
+  }
+
+  if (!url.href.startsWith("https://linkh.at/redirect?")) {
+    editOutputUrlInput.setCustomValidity(
+      "Please enter a URL starting with 'https://linkh.at/redirect?'.",
+    );
+    return;
+  }
+
+  if (url.searchParams.size < 2) {
+    editOutputUrlInput.setCustomValidity(
+      "Please enter a URL with at least 2 redirect locations.",
+    );
+    return;
+  }
+});
+
+editOutputForm.addEventListener("submit", () => {
+  const url = new URL(editOutputUrlInput.value);
+
+  while (locationsSection.firstChild) {
+    locationsSection.firstChild.remove();
+  }
+
+  for (const [location, weightString] of url.searchParams) {
+    locationsSection.append(createLocationRow());
+
+    const i = urlInputs.length - 1;
+    urlInputs[i].value = "https://" + location;
+    weightInputs[i].value = weightString || "1";
+  }
+
+  updateLocationUrlInputs();
+  updateLocationRemoveButtons();
+  updateOutput();
+});
+
+editOutputCancelButton.addEventListener("click", () => {
+  editOutputDialog.close();
+});

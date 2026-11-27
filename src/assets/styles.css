@@ -4,30 +4,46 @@
   color-scheme: dark light;
   overflow-wrap: anywhere;
 
-  --color-background: #ffffff;
   --color-text: #000000;
+  --color-background: #ffffff;
+  --color-border: #d0d0d0;
+  --color-button-text: #000000;
   --color-button-background: transparent;
   --color-button-background-hover: #ececec;
   --color-button-background-active: #dfdfdf;
+  --color-button-primary-text: #ececec;
+  --color-button-primary-background: #ececec;
+  --color-button-primary-background-hover: #ececec;
+  --color-button-primary-background-active: #dfdfdf;
+  --color-input-text: #000000;
   --color-input-background: #ffffff;
   --color-input-border: #767676;
   --color-input-placeholder: #767676;
+  --color-backdrop: #00000080;
+  --color-status-text: #000000;
   --color-status-background: #dfdfdf;
-  --color-sticky-edge: #d0d0d0;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background: #121212;
     --color-text: #ffffff;
+    --color-background: #121212;
+    --color-border: #303030;
+    --color-button-text: #ffffff;
     --color-button-background: transparent;
     --color-button-background-hover: #313131;
     --color-button-background-active: #3e3e3e;
+    --color-button-primary-text: #ffffff;
+    --color-button-primary-background: #313131;
+    --color-button-primary-background-hover: #313131;
+    --color-button-primary-background-active: #3e3e3e;
+    --color-input-text: #ffffff;
     --color-input-background: #2c2c2c;
     --color-input-border: #767676;
     --color-input-placeholder: #767676;
+    --color-backdrop: #00000080;
+    --color-status-text: #ffffff;
     --color-status-background: #3e3e3e;
-    --color-sticky-edge: #303030;
   }
 }
 
@@ -74,7 +90,7 @@ input,
 textarea {
   font-size: 1em;
   font-family: inherit;
-  color: inherit;
+  color: var(--color-input-text);
   vertical-align: middle;
   border: 1px solid var(--color-input-border);
   border-radius: 0.5em;
@@ -89,13 +105,19 @@ textarea {
   }
 }
 
+textarea {
+  scrollbar-gutter: stable;
+  min-height: 1lh;
+  resize: vertical;
+}
+
 button {
   font-size: 1em;
   font-family: inherit;
-  color: inherit;
   vertical-align: middle;
   border: none;
   border-radius: 0.5em;
+  color: var(--color-button-text);
   background-color: var(--color-button-background);
   cursor: pointer;
   transition: 0.1s opacity ease-out;
@@ -115,6 +137,19 @@ button {
   &:disabled {
     opacity: 0;
     pointer-events: none;
+  }
+}
+
+.button-primary {
+  color: var(--color-button-primary-text);
+  background-color: var(--color-button-primary-background);
+
+  &:hover {
+    background-color: var(--color-button-primary-background-hover);
+  }
+
+  &:active {
+    background-color: var(--color-button-primary-background-active);
   }
 }
 
@@ -138,6 +173,44 @@ button .icon {
   clip: rect(0, 0, 0, 0);
 }
 
+dialog:modal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 32rem;
+  max-width: calc(100% - 2em - 6px);
+  max-height: calc(100% - 2em - 6px);
+  overflow: auto;
+  padding: 2rem;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+}
+
+::backdrop {
+  background-color: var(--color-backdrop);
+}
+
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dialog-heading {
+  margin: 0;
+  font-size: 1.5em;
+  font-weight: normal;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: right;
+  gap: 1em;
+}
+
 #controls {
   margin: 3rem 0;
 }
@@ -148,29 +221,32 @@ button .icon {
   background-color: var(--color-background);
   margin: 3rem 0;
   padding: 1.5rem 0;
-  border-bottom: 1px solid var(--color-sticky-edge);
-}
-
-#output-controls {
-  margin-top: 1rem;
-  display: flex;
+  border-bottom: 1px solid var(--color-border);
+  display: grid;
   align-items: center;
   gap: 1rem;
+  grid-template-columns: 1fr auto;
+  grid-auto-rows: auto;
+}
+
+#output-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
 }
 
 #output-url {
-  flex-grow: 1;
-  word-break: break-all;
-  resize: vertical;
-  box-sizing: content-box;
-  min-height: 1lh;
-  height: 1lh;
-  max-height: 50svh;
-  scrollbar-gutter: stable;
+  grid-column: 1;
+  grid-row: 2;
   font-size: 1.25rem;
+
+  /* Override the `auto` of default grid items. */
+  min-width: 0;
 }
 
 #output-copy-container {
+  grid-column: 2;
+  grid-row: 2;
   position: relative;
   display: flex;
   justify-content: center;
@@ -179,6 +255,7 @@ button .icon {
 #output-copy-status {
   position: absolute;
   bottom: 100%;
+  color: var(--color-status-text);
   background-color: var(--color-status-background);
   padding: 0.25em 0.5em;
   border-radius: 0.5em;
@@ -237,4 +314,10 @@ button .icon {
 
 .location-remove-button {
   margin-left: 0.5rem;
+}
+
+#edit-output-url-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
