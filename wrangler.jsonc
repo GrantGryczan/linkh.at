@@ -2,8 +2,7 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "linkhat",
   "main": "./server/index.ts",
-  "compatibility_date": "2026-11-09",
-  "workers_dev": false,
+  "compatibility_date": "2026-11-10",
   "assets": {
     // Make it obvious the URL will redirect so it's less appealing to phishers.
     "run_worker_first": ["/redirect"],
