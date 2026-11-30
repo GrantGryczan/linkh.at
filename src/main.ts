@@ -1,5 +1,7 @@
 const MIN_LOCATION_COUNT = 2;
 const DEFAULT_WEIGHT = 1;
+const OUTPUT_URL_PREFIX = "https://linkh.at/redirect?";
+const MAX_OUTPUT_URL_LENGTH = 8000;
 
 const editOutputButton = document.getElementById(
   "edit-output-button",
@@ -101,14 +103,8 @@ function updateLocationRemoveButtons(): void {
   }
 }
 
-function updateOutput(): void {
-  if (!locationsForm.checkValidity()) {
-    outputUrlInput.value = "";
-    outputCopyButton.disabled = true;
-    return;
-  }
-
-  let outputUrl = "https://linkh.at/redirect?";
+function getOutputUrl(): `${typeof OUTPUT_URL_PREFIX}${string}` {
+  let outputUrl: `${typeof OUTPUT_URL_PREFIX}${string}` = OUTPUT_URL_PREFIX;
 
   for (let i = 0; i < urlInputs.length; i++) {
     const urlInput = urlInputs[i];
@@ -133,8 +129,22 @@ function updateOutput(): void {
     outputUrl += "=" + weightInput.valueAsNumber;
   }
 
-  outputUrlInput.value = outputUrl;
-  outputCopyButton.disabled = false;
+  return outputUrl;
+}
+
+function updateOutput(): void {
+  let isInvalid = !locationsForm.checkValidity();
+  const outputUrl = isInvalid ? "" : getOutputUrl();
+
+  if (outputUrl.length > MAX_OUTPUT_URL_LENGTH) {
+    isInvalid = true;
+
+    // TODO
+  }
+
+  outputUrlInput.value = isInvalid ? "" : outputUrl;
+  outputUrlInput.disabled = isInvalid;
+  outputCopyButton.disabled = isInvalid;
 }
 
 function insertLocationRow(): void {
@@ -280,9 +290,9 @@ editOutputUrlInput.addEventListener("input", () => {
     return;
   }
 
-  if (!url.href.startsWith("https://linkh.at/redirect?")) {
+  if (!url.href.startsWith(OUTPUT_URL_PREFIX)) {
     editOutputUrlInput.setCustomValidity(
-      "Please enter a URL starting with 'https://linkh.at/redirect?'.",
+      `Please enter a URL starting with '${OUTPUT_URL_PREFIX}'.`,
     );
     return;
   }
