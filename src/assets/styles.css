@@ -235,6 +235,10 @@ dialog:modal {
   gap: 1em;
 }
 
+#edit-output-button {
+  text-align: right;
+}
+
 #output-url {
   grid-column: 1;
   grid-row: 2;
