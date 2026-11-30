@@ -9,7 +9,7 @@
       content="Link Hat is a free and open-source redirect randomizer. You customize a list of URLs, and we'll generate a link to randomly redirect to one of them. Use larger weight numbers to make some URLs more likely than others. This can randomize redirects to anything online, not just websites: rotate between images, videos, audio, and so on."
     />
     <link rel="stylesheet" href="./src/assets/styles.css" />
-    <script type="module" blocking="render" src="./src/main.ts"></script>
+    <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
     <div id="app">
@@ -31,12 +31,12 @@
         rotate between images, videos, audio, and so on.
       </p>
 
-      <noscript>
-        <p>This website requires JavaScript but doesn't store any data. :)</p>
-      </noscript>
-
       <main>
-        <div id="controls" data-nosnippet>
+        <noscript>
+          <p>This website requires JavaScript but doesn't store any data. :)</p>
+        </noscript>
+
+        <div id="controls" hidden data-nosnippet>
           <div id="output">
             <div id="output-heading">
               <label for="output-url">Randomized Link</label>
@@ -102,7 +102,6 @@
                       required
                       spellcheck="false"
                       placeholder="https://example.com/"
-                      autofocus
                     />
                   </td>
                   <td>

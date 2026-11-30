@@ -4,6 +4,7 @@
   color-scheme: dark light;
   overflow-wrap: anywhere;
   background-color: var(--color-background);
+  scrollbar-gutter: stable;
 
   --color-text: #000000;
   --color-background: #ffffff;

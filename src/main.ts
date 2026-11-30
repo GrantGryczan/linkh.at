@@ -3,6 +3,7 @@ const DEFAULT_WEIGHT = 1;
 const OUTPUT_URL_PREFIX = "https://linkh.at/redirect?";
 const MAX_OUTPUT_URL_LENGTH = 8000;
 
+const controls = document.getElementById("controls") as HTMLDivElement;
 const editOutputButton = document.getElementById(
   "edit-output-button",
 ) as HTMLAnchorElement;
@@ -328,3 +329,6 @@ editOutputForm.addEventListener("submit", () => {
 editOutputCancelButton.addEventListener("click", () => {
   editOutputDialog.close();
 });
+
+controls.hidden = false;
+urlInputs[0].focus();
