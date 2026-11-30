@@ -59,29 +59,36 @@ function updateLocationUrlInputs(): void {
       continue;
     }
 
-    let normalizedUrl: string;
+    let normalizedUrl: URL;
     try {
-      normalizedUrl = new URL(urlInput.value).href;
+      normalizedUrl = new URL(urlInput.value);
     } catch {
       urlInput.setCustomValidity("Please enter a valid URL.");
       continue;
     }
 
-    if (!normalizedUrl.startsWith("https://")) {
+    if (!normalizedUrl.href.startsWith("https://")) {
       urlInput.setCustomValidity(
         "Please enter a URL starting with 'https://'.",
       );
       continue;
     }
 
-    if (seenUrls.has(normalizedUrl)) {
+    if (normalizedUrl.username || normalizedUrl.password) {
+      urlInput.setCustomValidity(
+        "Please enter a valid URL without credentials.",
+      );
+      continue;
+    }
+
+    if (seenUrls.has(normalizedUrl.href)) {
       urlInput.setCustomValidity(
         "Please don't duplicate URLs. A larger weight number can be used to increase a URL's likelihood.",
       );
       continue;
     }
 
-    seenUrls.add(normalizedUrl);
+    seenUrls.add(normalizedUrl.href);
   }
 }
 

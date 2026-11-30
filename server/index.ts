@@ -89,9 +89,9 @@ export default {
       // Omitting `https://` saves characters towards the URL size limit.
       const rawUrl = "https://" + location;
 
-      let normalizedUrl: string;
+      let normalizedUrl: URL;
       try {
-        normalizedUrl = new URL(rawUrl).href;
+        normalizedUrl = new URL(rawUrl);
       } catch {
         return error(
           400,
@@ -102,11 +102,18 @@ export default {
       // Requiring normalized URLs makes the service more secure and
       // future-proof since JavaScript's URL parser accepts some URLs that are
       // technically invalid, such as `https:////example.com`.
-      if (rawUrl !== normalizedUrl) {
+      if (rawUrl !== normalizedUrl.href) {
         return error(
           400,
           "Each location must be a valid, normalized URL (omitting 'https://')",
         );
+      }
+
+      // Credentials make phishing easier, allowing custom text before a domain
+      // such as `https://example.com:urgent-document.pdf@evil.com/`, which just
+      // redirects to `https://evil.com/`.
+      if (normalizedUrl.username || normalizedUrl.password) {
+        return error(400, "Each location must not contain credentials");
       }
 
       let weight: number;
@@ -127,11 +134,11 @@ export default {
 
       // Duplicates usually result from user error and would bypass the minimum
       // location count requirement.
-      if (weightsByUrl.has(normalizedUrl)) {
+      if (weightsByUrl.has(normalizedUrl.href)) {
         return error(400, "Each location must not be duplicated");
       }
 
-      weightsByUrl.set(normalizedUrl, weight);
+      weightsByUrl.set(normalizedUrl.href, weight);
       totalWeight += weight;
     }
 
