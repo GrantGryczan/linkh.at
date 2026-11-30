@@ -3,6 +3,7 @@
   line-height: 1.5;
   color-scheme: dark light;
   overflow-wrap: anywhere;
+  background-color: var(--color-background);
 
   --color-text: #000000;
   --color-background: #ffffff;
@@ -55,7 +56,6 @@
 
 body {
   margin: 4em;
-  background-color: var(--color-background);
   color: var(--color-text);
 }
 
