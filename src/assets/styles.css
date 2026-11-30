@@ -21,7 +21,7 @@
   --color-input-text: #000000;
   --color-input-background: #ffffff;
   --color-input-border: #767676;
-  --color-input-placeholder: #767676;
+  --color-input-placeholder: #757575;
   --color-backdrop: #00000080;
   --color-status-text: #000000;
   --color-status-background: #dfdfdf;
@@ -43,7 +43,7 @@
     --color-button-primary-background-active: #3e3e3e;
     --color-input-text: #ffffff;
     --color-input-background: #2c2c2c;
-    --color-input-border: #767676;
+    --color-input-border: #858585;
     --color-input-placeholder: #767676;
     --color-backdrop: #00000080;
     --color-status-text: #ffffff;
