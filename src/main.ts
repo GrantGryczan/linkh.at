@@ -197,6 +197,9 @@ function handleRemoveButtonClick(removeButton: HTMLButtonElement): void {
   }
 }
 
+// This is on submit and not on button click so pressing enter from any form
+// field inserts a row. Also, then the form is validated before each new row, so
+// it's harder to make mistakes across many fields before realizing it.
 locationsForm.addEventListener("submit", (event) => {
   event.preventDefault();
   insertLocationRow();
