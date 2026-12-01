@@ -8,7 +8,6 @@
 
   --color-text: #000000;
   --color-background: #ffffff;
-  --color-border: #d0d0d0;
   --color-focus-outline: #000000;
   --color-button-text: #000000;
   --color-button-background: transparent;
@@ -23,16 +22,17 @@
   --color-input-border: #767676;
   --color-input-placeholder: #757575;
   --color-backdrop: #00000080;
+  --color-dialog-border: transparent;
   --color-status-text: #000000;
   --color-status-background: #dfdfdf;
   --color-error: #ff2f00;
+  --color-sticky-border: #d0d0d0;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --color-text: #ffffff;
     --color-background: #121212;
-    --color-border: #303030;
     --color-focus-outline: #ffffff;
     --color-button-text: #ffffff;
     --color-button-background: transparent;
@@ -47,9 +47,11 @@
     --color-input-border: #858585;
     --color-input-placeholder: #767676;
     --color-backdrop: #000000c4;
+    --color-dialog-border: #303030;
     --color-status-text: #ffffff;
     --color-status-background: #3e3e3e;
     --color-error: #de7a65;
+    --color-sticky-border: #303030;
   }
 }
 
@@ -193,7 +195,7 @@ dialog:modal {
   padding: 2rem;
   background-color: var(--color-background);
   color: var(--color-text);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-dialog-border);
   border-radius: 0.5rem;
 }
 
@@ -230,7 +232,7 @@ dialog:modal {
   background-color: var(--color-background);
   margin: 3rem 0;
   padding: 1.5rem 0;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-sticky-border);
   display: grid;
   align-items: center;
   gap: 1rem;
