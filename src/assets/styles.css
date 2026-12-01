@@ -25,6 +25,7 @@
   --color-backdrop: #00000080;
   --color-status-text: #000000;
   --color-status-background: #dfdfdf;
+  --color-error: #f84f2b;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -48,6 +49,7 @@
     --color-backdrop: #00000080;
     --color-status-text: #ffffff;
     --color-status-background: #3e3e3e;
+    --color-error: #de7a65;
   }
 }
 
@@ -151,7 +153,7 @@ button {
 
   &:disabled {
     opacity: 0;
-    pointer-events: none;
+    pointer-events: none !important;
   }
 }
 
@@ -255,12 +257,37 @@ dialog:modal {
 }
 
 #output-url {
+  font-size: 1.25rem;
+}
+
+#output-url,
+#output-error-overlay {
   grid-column: 1;
   grid-row: 2;
-  font-size: 1.25rem;
 
   /* Override the `auto` of default grid items. */
   min-width: 0;
+}
+
+#output-error-overlay {
+  align-self: stretch;
+  display: flex;
+  justify-content: right;
+  z-index: 1;
+  pointer-events: none;
+}
+
+#output-error-overlay-square {
+  height: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#output-error-button {
+  pointer-events: auto;
+  color: var(--color-error);
 }
 
 #output-copy-container {

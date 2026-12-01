@@ -10,6 +10,9 @@ const editOutputButton = document.getElementById(
 const outputUrlInput = document.getElementById(
   "output-url",
 ) as HTMLTextAreaElement;
+const outputErrorButton = document.getElementById(
+  "output-error-button",
+) as HTMLButtonElement;
 const outputCopyButton = document.getElementById(
   "output-copy-button",
 ) as HTMLButtonElement;
@@ -141,18 +144,20 @@ function getOutputUrl(): `${typeof OUTPUT_URL_PREFIX}${string}` {
 }
 
 function updateOutput(): void {
-  let isInvalid = !locationsForm.checkValidity();
-  const outputUrl = isInvalid ? "" : getOutputUrl();
+  let isValid = locationsForm.checkValidity();
+  outputErrorButton.disabled = isValid;
+
+  const outputUrl = isValid ? getOutputUrl() : "";
 
   if (outputUrl.length > MAX_OUTPUT_URL_LENGTH) {
-    isInvalid = true;
+    isValid = false;
 
     // TODO
   }
 
-  outputUrlInput.value = isInvalid ? "" : outputUrl;
-  outputUrlInput.disabled = isInvalid;
-  outputCopyButton.disabled = isInvalid;
+  outputUrlInput.value = isValid ? outputUrl : "";
+  outputUrlInput.disabled = !isValid;
+  outputCopyButton.disabled = !isValid;
 }
 
 function insertLocationRow(): void {
@@ -248,6 +253,10 @@ function showCopyStatus(text: string): void {
 
 outputUrlInput.addEventListener("focus", () => {
   outputUrlInput.select();
+});
+
+outputErrorButton.addEventListener("click", () => {
+  locationsForm.reportValidity();
 });
 
 outputCopyButton.addEventListener("blur", hideCopyStatus);
