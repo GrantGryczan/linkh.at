@@ -25,7 +25,7 @@
   --color-backdrop: #00000080;
   --color-status-text: #000000;
   --color-status-background: #dfdfdf;
-  --color-error: #f84f2b;
+  --color-error: #ff2f00;
 }
 
 @media (prefers-color-scheme: dark) {
