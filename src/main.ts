@@ -341,4 +341,7 @@ editOutputCancelButton.addEventListener("click", () => {
 });
 
 controls.hidden = false;
-urlInputs[0].focus();
+urlInputs[0].focus({
+  // Don't immediately cut off the top of the page.
+  preventScroll: true,
+});
