@@ -6,7 +6,7 @@ const MAX_OUTPUT_URL_LENGTH = 8000;
 const controls = document.getElementById("controls") as HTMLDivElement;
 const editOutputButton = document.getElementById(
   "edit-output-button",
-) as HTMLAnchorElement;
+) as HTMLButtonElement;
 const outputUrlInput = document.getElementById(
   "output-url",
 ) as HTMLTextAreaElement;

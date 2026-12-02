@@ -152,6 +152,15 @@ button {
   }
 }
 
+button.inline-button {
+  text-decoration: underline;
+  padding: 0;
+  line-height: inherit;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+
 input {
   font-size: 1em;
   font-family: inherit;
