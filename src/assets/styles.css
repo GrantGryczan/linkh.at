@@ -25,8 +25,9 @@
   --color-dialog-border: transparent;
   --color-status-text: #000000;
   --color-status-background: #dfdfdf;
-  --color-error: #ff2f00;
   --color-sticky-border: #d0d0d0;
+  --color-error: #ff2f00;
+  --color-error-text: #b50000;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -50,8 +51,9 @@
     --color-dialog-border: #303030;
     --color-status-text: #ffffff;
     --color-status-background: #3e3e3e;
-    --color-error: #de7a65;
     --color-sticky-border: #303030;
+    --color-error: #de7a65;
+    --color-error-text: #e38673;
   }
 }
 
@@ -93,6 +95,7 @@ h1 {
 }
 
 .icon {
+  font-size: 1lh;
   vertical-align: bottom;
   width: 1em;
   height: 1em;
@@ -146,10 +149,6 @@ button {
   &:active {
     background-color: var(--color-button-primary-background-active);
   }
-}
-
-button .icon {
-  font-size: 1lh;
 }
 
 .button-label {
@@ -311,6 +310,11 @@ dialog:modal {
     left: 50%;
     margin-left: -0.5em;
   }
+}
+
+#output-length-error {
+  grid-row: 3;
+  color: var(--color-error-text);
 }
 
 #locations-table {

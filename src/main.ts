@@ -19,6 +19,12 @@ const outputCopyButton = document.getElementById(
 const outputCopyStatus = document.getElementById(
   "output-copy-status",
 ) as HTMLDivElement;
+const outputLengthError = document.getElementById(
+  "output-length-error",
+) as HTMLDivElement;
+const excessiveOutputLength = document.getElementById(
+  "excessive-output-length",
+) as HTMLSpanElement;
 const locationsForm = document.getElementById(
   "locations-form",
 ) as HTMLFormElement;
@@ -149,15 +155,16 @@ function updateOutput(): void {
 
   const outputUrl = isValid ? getOutputUrl() : "";
 
-  if (outputUrl.length > MAX_OUTPUT_URL_LENGTH) {
+  const charCountOverMax = outputUrl.length - MAX_OUTPUT_URL_LENGTH;
+  if (charCountOverMax > 0) {
     isValid = false;
-
-    // TODO
+    excessiveOutputLength.textContent = `${charCountOverMax} character${charCountOverMax > 1 ? "s" : ""}`;
   }
 
   outputUrlInput.value = isValid ? outputUrl : "";
   outputUrlInput.disabled = !isValid;
   outputCopyButton.disabled = !isValid;
+  outputLengthError.hidden = charCountOverMax <= 0;
 }
 
 function insertLocationRow(): void {
