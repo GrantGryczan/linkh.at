@@ -8,7 +8,6 @@
 
   --color-text: #000000;
   --color-background: #ffffff;
-  --color-focus-outline: #000000;
   --color-button-text: #000000;
   --color-button-background: transparent;
   --color-button-background-hover: #ececec;
@@ -34,7 +33,6 @@
   :root {
     --color-text: #ffffff;
     --color-background: #121212;
-    --color-focus-outline: #ffffff;
     --color-button-text: #ffffff;
     --color-button-background: transparent;
     --color-button-background-hover: #313131;
@@ -61,11 +59,6 @@
 ::before,
 ::after {
   box-sizing: border-box;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-focus-outline);
-  outline-offset: -2px;
 }
 
 body {
