@@ -19,6 +19,9 @@ const outputCopyButton = document.getElementById(
 const outputCopyStatus = document.getElementById(
   "output-copy-status",
 ) as HTMLDivElement;
+const outputLinkPreview = document.getElementById(
+  "output-link-preview",
+) as HTMLAnchorElement;
 const outputLengthError = document.getElementById(
   "output-length-error",
 ) as HTMLDivElement;
@@ -165,6 +168,12 @@ function updateOutput(): void {
   outputUrlInput.disabled = !isValid;
   outputCopyButton.disabled = !isValid;
   outputLengthError.hidden = charCountOverMax <= 0;
+
+  if (isValid) {
+    outputLinkPreview.href = outputUrl;
+  } else {
+    outputLinkPreview.removeAttribute("href");
+  }
 }
 
 function insertLocationRow(): void {

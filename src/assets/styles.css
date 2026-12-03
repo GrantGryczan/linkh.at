@@ -102,7 +102,8 @@ h1 {
   clip: rect(0, 0, 0, 0);
 }
 
-button {
+button,
+.link-button {
   font-size: 1em;
   font-family: inherit;
   vertical-align: middle;
@@ -124,11 +125,12 @@ button {
   &:active {
     background-color: var(--color-button-background-active);
   }
+}
 
-  &:disabled {
-    opacity: 0;
-    pointer-events: none !important;
-  }
+button:disabled,
+.link-button:not(:any-link) {
+  opacity: 0;
+  pointer-events: none !important;
 }
 
 .button-primary {
@@ -152,12 +154,13 @@ button {
   }
 }
 
-button.inline-button {
+.inline-button {
+  display: inline;
   text-decoration: underline;
   padding: 0;
   line-height: inherit;
   border-radius: 0;
-  background: none;
+  background: none !important;
   color: inherit;
 }
 
@@ -253,10 +256,13 @@ dialog:modal {
 
 #output-url {
   font-size: 1.25rem;
+
+  /* Make room for the button overlay without noisy text behind it. */
+  padding-right: 3rem;
 }
 
 #output-url,
-#output-error-overlay {
+#output-overlay {
   grid-column: 1;
   grid-row: 2;
 
@@ -264,15 +270,20 @@ dialog:modal {
   min-width: 0;
 }
 
-#output-error-overlay {
+#output-overlay {
   align-self: stretch;
-  display: flex;
-  justify-content: right;
+  position: relative;
   z-index: 1;
   pointer-events: none;
+
+  button {
+    pointer-events: auto;
+  }
 }
 
-#output-error-overlay-square {
+.output-overlay-square {
+  position: absolute;
+  right: 0;
   height: 100%;
   aspect-ratio: 1;
   display: flex;
@@ -281,13 +292,10 @@ dialog:modal {
 }
 
 #output-error-button {
-  pointer-events: auto;
   color: var(--color-error);
 }
 
 #output-copy-container {
-  grid-column: 2;
-  grid-row: 2;
   position: relative;
   display: flex;
   justify-content: center;
@@ -312,6 +320,11 @@ dialog:modal {
     left: 50%;
     margin-left: -0.5em;
   }
+}
+
+#output-link-preview {
+  grid-column: 2;
+  grid-row: 2;
 }
 
 #output-length-error {
