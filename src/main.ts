@@ -137,9 +137,11 @@ function getOutputUrl(): `${typeof OUTPUT_URL_PREFIX}${string}` {
     const normalizedUrl = new URL(urlInput.value).href;
     const compressedUrl = normalizedUrl.slice("https://".length);
 
-    // Leaving slashes decoded saves characters towards the URL size limit and
-    // improves readability.
-    outputUrl += encodeURIComponent(compressedUrl).replaceAll("%2F", "/");
+    // Leaving these characters decoded saves characters towards the URL size
+    // limit and improves readability.
+    outputUrl += encodeURIComponent(compressedUrl)
+      .replaceAll("%2F", "/")
+      .replaceAll("%3F", "?");
 
     if (weightInput.valueAsNumber === DEFAULT_WEIGHT) {
       continue;
