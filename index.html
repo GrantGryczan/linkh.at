@@ -111,11 +111,18 @@
               </div>
             </div>
 
+            <!--
+              Without `role="link"`, `aria-label` is prohibited when `href` is
+              absent. With `role="link"`, `aria-disabled="true"` is needed to
+              indicate the link doesn't work when `href` is absent.
+            -->
             <a
               id="output-link-preview"
               class="link-button"
               target="_blank"
               rel="noopener noreferrer"
+              role="link"
+              aria-disabled="true"
               aria-label="Preview link in new tab"
               title="Preview link in new tab"
             >

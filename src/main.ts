@@ -171,8 +171,10 @@ function updateOutput(): void {
 
   if (isValid) {
     outputLinkPreview.href = outputUrl;
+    outputLinkPreview.ariaDisabled = "false";
   } else {
     outputLinkPreview.removeAttribute("href");
+    outputLinkPreview.ariaDisabled = "true";
   }
 }
 
