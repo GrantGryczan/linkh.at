@@ -142,7 +142,7 @@ function getOutputUrl(): string {
 
   outputUrl.search = outputUrl.search
     // Leaving these characters decoded saves characters towards the URL size
-    // limit and improves readability.
+    // limit and improves readability without harming interoperability.
     .replaceAll("%2F", "/")
     .replaceAll("%3F", "?")
     // Omit default weight values.
