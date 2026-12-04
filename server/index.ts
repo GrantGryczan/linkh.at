@@ -5,11 +5,12 @@ const MAX_REQUEST_URL_LENGTH = 8000;
 const DEFAULT_WEIGHT = 1;
 
 /**
- * Matches any valid percent encoding that can't be produced by
- * `encodeURIComponent`.
+ * Matches any valid percent encoding that `URLSearchParams` can't produce.
+ *
+ * This is the inverse of the `application/x-www-form-urlencoded` percent-encode
+ * set defined by the WHATWG URL Standard.
  */
-const USELESS_PERCENT_ENCODING =
-  /%(?:2[17-9ade]|3\d|[46][1-9a-f]|5[\daf]|7[\dae])/i;
+const USELESS_PERCENT_ENCODING = /%(?:2[ade]|3\d|[46][1-9a-f]|5[\daf]|7[\da])/i;
 
 const CORS_HEADERS = {
   // Use permissive CORS headers to pass CORS burden to the redirect location.
