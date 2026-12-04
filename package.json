@@ -1,14 +1,14 @@
 {
   "name": "linkhat",
   "private": true,
-	"type": "module",
-	"scripts": {
-		"dev": "vite dev",
-		"preview": "npm run build && vite preview",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "preview": "npm run build && vite preview",
     "cf-typegen": "wrangler types",
-		"build": "vite build",
-		"deploy": "npm run build && wrangler deploy"
-	},
+    "build": "vite build",
+    "deploy": "npm run build && wrangler deploy"
+  },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.68.0",
     "@types/node": "^26.6.6",
