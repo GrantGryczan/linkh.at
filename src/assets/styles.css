@@ -10,12 +10,12 @@
   --color-background: #ffffff;
   --color-button-text: #000000;
   --color-button-background: transparent;
-  --color-button-background-hover: #ececec;
-  --color-button-background-active: #dfdfdf;
+  --color-button-background-hover: #00000013;
+  --color-button-background-active: #00000020;
   --color-button-primary-text: #000000;
-  --color-button-primary-background: #ececec;
-  --color-button-primary-background-hover: #ececec;
-  --color-button-primary-background-active: #dfdfdf;
+  --color-button-primary-background: #00000013;
+  --color-button-primary-background-hover: #00000013;
+  --color-button-primary-background-active: #00000020;
   --color-input-text: #000000;
   --color-input-background: #ffffff;
   --color-input-border: #767676;
@@ -23,7 +23,8 @@
   --color-backdrop: #00000080;
   --color-dialog-border: transparent;
   --color-status-text: #000000;
-  --color-status-background: #dfdfdf;
+  --color-status-background: #ffffff;
+  --color-status-border: #808080;
   --color-sticky-border: #d0d0d0;
   --color-error: #ff2f00;
   --color-error-text: #b50000;
@@ -35,12 +36,12 @@
     --color-background: #121212;
     --color-button-text: #ffffff;
     --color-button-background: transparent;
-    --color-button-background-hover: #313131;
-    --color-button-background-active: #3e3e3e;
+    --color-button-background-hover: #ffffff21;
+    --color-button-background-active: #ffffff2f;
     --color-button-primary-text: #ffffff;
-    --color-button-primary-background: #313131;
-    --color-button-primary-background-hover: #313131;
-    --color-button-primary-background-active: #3e3e3e;
+    --color-button-primary-background: #ffffff21;
+    --color-button-primary-background-hover: #ffffff21;
+    --color-button-primary-background-active: #ffffff2f;
     --color-input-text: #ffffff;
     --color-input-background: #2c2c2c;
     --color-input-border: #858585;
@@ -49,6 +50,7 @@
     --color-dialog-border: #484848;
     --color-status-text: #ffffff;
     --color-status-background: #3e3e3e;
+    --color-status-border: #6d6d6d;
     --color-sticky-border: #303030;
     --color-error: #de7a65;
     --color-error-text: #e38673;
@@ -306,6 +308,7 @@ dialog:modal {
   bottom: 100%;
   color: var(--color-status-text);
   background-color: var(--color-status-background);
+  border: 1px solid var(--color-status-border);
   padding: 0.25em 0.5em;
   border-radius: 0.5em;
   margin-bottom: 0.5em;
@@ -316,9 +319,9 @@ dialog:modal {
     position: absolute;
     border: 0.5em solid transparent;
     border-top-color: var(--color-status-background);
-    top: 100%;
-    left: 50%;
-    margin-left: -0.5em;
+    top: calc(100% - 1px);
+    left: calc(50% - 0.5em);
+    filter: drop-shadow(0 1.414px 0 var(--color-status-border));
   }
 }
 
