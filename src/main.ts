@@ -1,5 +1,4 @@
 const MIN_LOCATION_COUNT = 2;
-const DEFAULT_WEIGHT = 1;
 const OUTPUT_URL_PREFIX = "https://linkh.at/redirect?";
 const MAX_OUTPUT_URL_LENGTH = 8000;
 
@@ -123,35 +122,33 @@ function updateLocationRemoveButtons(): void {
   }
 }
 
-function getOutputUrl(): `${typeof OUTPUT_URL_PREFIX}${string}` {
-  let outputUrl: `${typeof OUTPUT_URL_PREFIX}${string}` = OUTPUT_URL_PREFIX;
+function getOutputUrl(): string {
+  const outputUrl = new URL(OUTPUT_URL_PREFIX);
 
   for (let i = 0; i < urlInputs.length; i++) {
     const urlInput = urlInputs[i];
     const weightInput = weightInputs[i];
 
-    if (i !== 0) {
-      outputUrl += "&";
-    }
-
     const normalizedUrl = new URL(urlInput.value).href;
     const compressedUrl = normalizedUrl.slice("https://".length);
 
-    // Leaving these characters decoded saves characters towards the URL size
-    // limit and improves readability.
-    outputUrl += encodeURIComponent(compressedUrl)
-      .replaceAll("%2F", "/")
-      .replaceAll("%3F", "?");
-
-    if (weightInput.valueAsNumber === DEFAULT_WEIGHT) {
-      continue;
-    }
-
     // String values like `2e1` must be converted to number values like `20`.
-    outputUrl += "=" + weightInput.valueAsNumber;
+    const weight = weightInput.valueAsNumber;
+
+    // `encodeURIComponent` isn't used because `URLSearchParams` percent-encodes
+    // more characters for interoperability.
+    outputUrl.searchParams.set(compressedUrl, weight.toString());
   }
 
-  return outputUrl;
+  outputUrl.search = outputUrl.search
+    // Leaving these characters decoded saves characters towards the URL size
+    // limit and improves readability.
+    .replaceAll("%2F", "/")
+    .replaceAll("%3F", "?")
+    // Omit default weight values.
+    .replace(/=1(?=&|$)/g, "");
+
+  return outputUrl.href;
 }
 
 function updateOutput(): void {
