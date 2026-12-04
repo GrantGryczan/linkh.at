@@ -12,9 +12,4 @@ export default defineConfig({
     index: resolve(import.meta.dirname, "index.html"),
     404: resolve(import.meta.dirname, "404.html"),
   },
-
-  build: {
-    // This project doesn't use `modulepreload` links.
-    modulePreload: { polyfill: false },
-  },
 });
