@@ -1,6 +1,6 @@
 const MIN_LOCATION_COUNT = 2;
-const OUTPUT_URL_PREFIX = "https://linkh.at/redirect?";
 const MAX_OUTPUT_URL_LENGTH = 8000;
+const OUTPUT_URL_PREFIX = `${location.origin}/redirect?`;
 
 const controls = document.getElementById("controls") as HTMLDivElement;
 const editOutputButton = document.getElementById(
