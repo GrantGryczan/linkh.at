@@ -234,7 +234,7 @@ function getOutputUrl(): string {
 
     // `encodeURIComponent` isn't used because `URLSearchParams` percent-encodes
     // more characters for interoperability.
-    outputUrl.searchParams.set(compressedLocation, weight.toString());
+    outputUrl.searchParams.append(compressedLocation, weight.toString());
   }
 
   outputUrl.search = outputUrl.search
