@@ -176,8 +176,6 @@ function getOutputUrl(): string {
       continue;
     }
 
-    const nextCommonLength = commonPrefixLengths[i + 1] as number | undefined;
-
     const previousPrefixLength = prefixLengths[i];
     if (previousPrefixLength) {
       // There exists a previous prefix to consider inheriting as `+`.
@@ -196,6 +194,7 @@ function getOutputUrl(): string {
       }
     }
 
+    const nextCommonLength = commonPrefixLengths[i + 1] as number | undefined;
     if (nextCommonLength && nextCommonLength >= MIN_NONZERO_PREFIX_LENGTH) {
       // There exists a next prefix to consider letting inherit this one as `+`.
 
