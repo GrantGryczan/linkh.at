@@ -95,8 +95,18 @@ function redirect(request: Request): Response {
   const weightsByUrl = new Map<string, number>();
   let totalWeight = 0;
 
+  let previousLocation: string | undefined;
+  let previousPrefix: string | undefined;
+
   for (const [queryKey, queryValue] of requestUrl.searchParams) {
-    const normalizedUrl = parseLocation(queryKey);
+    const { normalizedUrl, location, prefix } = getLocationAndPrefix(
+      queryKey,
+      previousLocation,
+      previousPrefix,
+    );
+
+    previousLocation = location;
+    previousPrefix = prefix;
 
     // Duplicates usually result from user error and would bypass the minimum
     // location count requirement.
@@ -130,9 +140,93 @@ function redirect(request: Request): Response {
   throw error(500, "Internal error: entered unreachable code");
 }
 
-function parseLocation(queryKey: string): URL {
+interface LocationAndPrefix {
+  normalizedUrl: URL;
+  location: string;
+  prefix: string | undefined;
+}
+
+function getLocationAndPrefix(
+  queryKey: string,
+  previousLocation: string | undefined,
+  previousPrefix: string | undefined,
+): LocationAndPrefix {
+  const queryKeySpaceIndex = queryKey.indexOf(" ");
+
+  let location = queryKey.slice(queryKeySpaceIndex + 1);
+  let prefix: string | undefined;
+
+  if (queryKeySpaceIndex !== -1) {
+    const prefixLengthString = queryKey.slice(0, queryKeySpaceIndex);
+
+    prefix = getLocationPrefix(
+      prefixLengthString,
+      previousLocation,
+      previousPrefix,
+    );
+
+    location = prefix + location;
+  }
+
+  return {
+    normalizedUrl: parseLocation(location),
+    location,
+    prefix,
+  };
+}
+
+function getLocationPrefix(
+  prefixLengthString: string,
+  previousLocation: string | undefined,
+  previousPrefix: string | undefined,
+): string {
+  if (previousLocation === undefined) {
+    throw error(400, "The first location cannot be prefixed by a previous one");
+  }
+
+  const prefixLength = parseLocationPrefixLength(prefixLengthString);
+
+  if (prefixLength === undefined) {
+    if (previousPrefix === undefined) {
+      throw error(
+        400,
+        "A location prefix's length must not be omitted when the previous location isn't prefixed",
+      );
+    }
+
+    return previousPrefix;
+  }
+
+  if (prefixLength > previousLocation.length) {
+    throw error(
+      400,
+      "A location's prefix length must not exceed the length of the previous location",
+    );
+  }
+
+  return previousLocation.slice(0, prefixLength);
+}
+
+function parseLocationPrefixLength(
+  prefixLengthString: string,
+): number | undefined {
+  if (prefixLengthString === "") {
+    return undefined;
+  }
+
+  if (!/^[1-9]\d{0,3}$/.test(prefixLengthString)) {
+    throw error(
+      400,
+      "A location's prefix length must be an integer 1 to 9999 if present (no leading zeros)",
+    );
+  }
+
+  return Number.parseInt(prefixLengthString);
+}
+
+function parseLocation(location: string): URL {
   // Omitting `https://` saves characters towards the URL size limit.
-  const rawUrl = "https://" + queryKey;
+  const rawUrl = "https://" + location;
 
   let normalizedUrl: URL;
   try {

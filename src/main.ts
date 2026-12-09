@@ -122,22 +122,120 @@ function updateLocationRemoveButtons(): void {
   }
 }
 
+function getCommonPrefixLength(a: string, b: string): number {
+  let minLength = Math.min(a.length, b.length);
+
+  for (let i = 0; i < minLength; i++) {
+    if (a[i] !== b[i]) {
+      return i;
+    }
+  }
+
+  return minLength;
+}
+
 function getOutputUrl(): string {
-  const outputUrl = new URL(OUTPUT_URL_PREFIX);
+  const weightsByLocation = new Map<string, number>();
 
   for (let i = 0; i < urlInputs.length; i++) {
     const urlInput = urlInputs[i];
     const weightInput = weightInputs[i];
 
     const normalizedUrl = new URL(urlInput.value).href;
-    const compressedUrl = normalizedUrl.slice("https://".length);
+    const location = normalizedUrl.slice("https://".length);
 
     // String values like `2e1` must be converted to number values like `20`.
     const weight = weightInput.valueAsNumber;
 
+    weightsByLocation.set(location, weight);
+  }
+
+  const sortedLocations = [...weightsByLocation.keys()].sort();
+  const commonPrefixLengths: number[] = [];
+
+  for (let i = 1; i < sortedLocations.length; i++) {
+    const previousLocation = sortedLocations[i - 1];
+    const location = sortedLocations[i];
+
+    const commonLength = getCommonPrefixLength(previousLocation, location);
+    commonPrefixLengths.push(commonLength);
+  }
+
+  const prefixLengths: number[] = [0];
+
+  // - `1+` is 2 characters so isn't worth replacing 1.
+  // - `2+` is 2 characters and harms readability so typically isn't worth
+  //   replacing 2.
+  const MIN_NONZERO_PREFIX_LENGTH = 3;
+
+  for (let i = 0; i < commonPrefixLengths.length; i++) {
+    const commonLength = commonPrefixLengths[i];
+
+    if (commonLength < MIN_NONZERO_PREFIX_LENGTH) {
+      prefixLengths.push(0);
+      continue;
+    }
+
+    const nextCommonLength = commonPrefixLengths[i + 1] as number | undefined;
+
+    const previousPrefixLength = prefixLengths[i];
+    if (previousPrefixLength) {
+      // There exists a previous prefix to consider inheriting as `+`.
+
+      const prefixLengthAbovePrevious = commonLength - previousPrefixLength;
+      if (prefixLengthAbovePrevious >= 0) {
+        // The previous prefix isn't too large to inherit.
+
+        const commonLengthDigits = commonLength.toString().length;
+        if (commonLengthDigits >= prefixLengthAbovePrevious) {
+          // Replacing N extra characters with at least N digits before the `+`
+          // is pointless.
+          prefixLengths.push(previousPrefixLength);
+          continue;
+        }
+      }
+    }
+
+    if (nextCommonLength && nextCommonLength >= MIN_NONZERO_PREFIX_LENGTH) {
+      // There exists a next prefix to consider letting inherit this one as `+`.
+
+      const prefixLengthAboveNext = commonLength - nextCommonLength;
+      if (prefixLengthAboveNext >= 0) {
+        // This prefix can exclude more characters to let the next prefix
+        // inherit this one and possibly save characters.
+
+        const commonLengthDigits = commonLength.toString().length;
+        const charactersInheritingSaves =
+          commonLengthDigits - prefixLengthAboveNext;
+
+        if (charactersInheritingSaves >= 0) {
+          // Letting the next prefix inherit this one either saves characters or
+          // improves readability by shortening prefix codes.
+          prefixLengths.push(nextCommonLength);
+          continue;
+        }
+      }
+    }
+
+    prefixLengths.push(commonLength);
+  }
+
+  const outputUrl = new URL(OUTPUT_URL_PREFIX);
+
+  for (let i = 0; i < sortedLocations.length; i++) {
+    const location = sortedLocations[i];
+    const weight = weightsByLocation.get(location)!;
+
+    const prefixLength = prefixLengths[i];
+    const prefixCode = prefixLength
+      ? // Note: ` ` gets encoded into `+`.
+        (prefixLength === prefixLengths[i - 1] ? "" : prefixLength) + " "
+      : "";
+    const compressedLocation = prefixCode + location.slice(prefixLength);
+
     // `encodeURIComponent` isn't used because `URLSearchParams` percent-encodes
     // more characters for interoperability.
-    outputUrl.searchParams.set(compressedUrl, weight.toString());
+    outputUrl.searchParams.set(compressedLocation, weight.toString());
   }
 
   outputUrl.search = outputUrl.search
@@ -349,12 +447,32 @@ editOutputForm.addEventListener("submit", () => {
     locationsSection.firstChild.remove();
   }
 
-  for (const [location, weightString] of url.searchParams) {
+  let previousLocation = "";
+  let previousPrefix = "";
+
+  for (const [queryKey, queryValue] of url.searchParams) {
+    const queryKeySpaceIndex = queryKey.indexOf(" ");
+
+    let location = queryKey.slice(queryKeySpaceIndex + 1);
+    let prefix = "";
+
+    if (queryKeySpaceIndex !== -1) {
+      const prefixLength = queryKey.slice(0, queryKeySpaceIndex);
+      prefix = prefixLength
+        ? previousLocation.slice(0, Number.parseInt(prefixLength))
+        : previousPrefix;
+
+      location = prefix + location;
+    }
+
+    previousLocation = location;
+    previousPrefix = prefix;
+
     locationsSection.append(createLocationRow());
 
     const i = urlInputs.length - 1;
     urlInputs[i].value = "https://" + location;
-    weightInputs[i].value = weightString || "1";
+    weightInputs[i].value = queryValue || "1";
   }
 
   updateLocationUrlInputs();
